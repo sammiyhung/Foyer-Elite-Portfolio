@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --pf-canvas: #f6f7fb;
+    --pf-surface: #ffffff;
+    --pf-recessed: #eceff6;
+    --pf-ink: #0f172a;
+    --pf-ink-muted: #475569;
+    --pf-accent: #2563eb;
+    --pf-accent-hover: #1d4ed8;
+    --pf-accent-secondary: #0d9488;
+    --pf-accent-warm: #d97706;
+    --pf-border: rgba(15, 23, 42, 0.09);
+    --pf-dark-surface: #0f172a;
+  }
+
+  html {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--pf-canvas);
+    color: var(--pf-ink);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: var(--pf-canvas);
+    color: var(--pf-ink);
+  }
+}
+
+.font-serif-display {
+  font-family: 'Fraunces', Georgia, serif;
+}
+
+.font-sans-body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.font-mono-tabular {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Architectural subtle coordinate grid */
+.architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(37, 99, 235, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(37, 99, 235, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Marquee GPU-only horizontal drift */
+@keyframes pf-marquee {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-pf-marquee {
+  animation: pf-marquee 38s linear infinite;
+  will-change: transform;
+}
+
+.animate-pf-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Ambient orb float (compositor-only) */
+@keyframes pf-float-slow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(24px, -18px, 0) scale(1.05);
+  }
+}
+
+.animate-pf-float {
+  animation: pf-float-slow 16s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pf-marquee,
+  .animate-pf-float {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Safe area padding utility for mobile bottom dock */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Clean custom scrollbar hiding for horizontal touch scrollers */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
